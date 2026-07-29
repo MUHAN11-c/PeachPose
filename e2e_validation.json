@@ -1,6 +1,6 @@
 {
   "protocol": {
-    "dataset": "/home/mu/Desktop/demo(1)/peach_canopy/data/dataset",
+    "dataset": "data/dataset",
     "frames": 40,
     "class_id": -1,
     "min_conf": 0.5,
@@ -18,12 +18,12 @@
       "class_0": 215,
       "class_1": 69
     },
-    "runtime_s": 1.7162368779991084,
-    "ms_per_frame": 42.90592194997771
+    "runtime_s": 1.8306292490087799,
+    "ms_per_frame": 45.7657312252195
   },
   "segmentation": {
-    "runtime_s": 2.2070875720019103,
-    "ms_per_frame": 55.17718930004776
+    "runtime_s": 2.2218565650036908,
+    "ms_per_frame": 55.54641412509227
   },
   "modes": {
     "hybrid_dilated": {
@@ -175,8 +175,8 @@
           "p90": 1.0
         }
       },
-      "pose_runtime_s": 10.097752120991572,
-      "pose_ms_per_target": 35.55546521475906
+      "pose_runtime_s": 10.136436597018474,
+      "pose_ms_per_target": 35.69167815851575
     }
   },
   "agreements": [],
@@ -11720,7 +11720,7 @@
         "label": "SAM∩膨胀深度",
         "unsafe_accept_proxy": 0,
         "accept_rate": 0.20422535211267606,
-        "pose_ms_per_target": 35.55546521475906
+        "pose_ms_per_target": 35.69167815851575
       }
     ]
   }

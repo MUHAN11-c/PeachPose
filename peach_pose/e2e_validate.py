@@ -45,6 +45,14 @@ def _quantiles(values):
     }
 
 
+def _portable_path(path: Path) -> str:
+    """报告内记录相对路径（位于当前工作目录内时），保证报告可移植。"""
+    try:
+        return str(path.resolve().relative_to(Path.cwd().resolve()))
+    except ValueError:
+        return str(path)
+
+
 def _summary(items, elapsed, missing_masks=0):
     statuses = Counter(item["status"] for item in items)
     reasons = Counter(flag for item in items for flag in item["flags"])
@@ -296,7 +304,7 @@ def main():
 
     report = {
         "protocol": {
-            "dataset": str(args.dataset),
+            "dataset": _portable_path(args.dataset),
             "frames": len(ids),
             "class_id": args.class_id,
             "min_conf": args.min_conf,
