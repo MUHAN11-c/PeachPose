@@ -1,0 +1,120 @@
+{
+  "verified_at": "2026-07-23",
+  "policy": "Only official papers/repositories with a reproducible local role enter the candidate matrix.",
+  "local_models": {
+    "model/best.pt": "sha256:6981750db67a726eef206353a3d777671f9c9411491c1eaa1914185e203e765e",
+    "model/mobile_sam.pt": "sha256:6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f"
+  },
+  "sources": [
+    {
+      "name": "SAM 2",
+      "paper": "https://arxiv.org/abs/2408.00714",
+      "repository": "https://github.com/facebookresearch/sam2",
+      "head": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+      "license": "Apache-2.0 and BSD-3-Clause components",
+      "local_role": "prompt segmentation and future temporal consistency",
+      "decision": "retain_research"
+    },
+    {
+      "name": "SDM-D",
+      "paper": "https://arxiv.org/abs/2411.16196",
+      "repository": "https://github.com/AgRoboticsResearch/SDM-D",
+      "head": "0b73215ad49398b67074a385d6d9ca6b05638622",
+      "license": "Apache-2.0 and BSD-3-Clause components",
+      "local_role": "peach pseudo-label generation and student distillation",
+      "decision": "offline_only"
+    },
+    {
+      "name": "OMNI-DC",
+      "paper": "https://arxiv.org/abs/2411.19278",
+      "repository": "https://github.com/princeton-vl/OMNI-DC",
+      "head": "a5ecd35d087ed5e5fcc2be93989d1db3fde194fd",
+      "license": "BSD-3-Clause",
+      "local_role": "depth-hole diagnostic or segmentation auxiliary only",
+      "decision": "never_use_for_safety_geometry"
+    },
+    {
+      "name": "CoRe++",
+      "paper": "https://arxiv.org/abs/2407.21341",
+      "repository": "https://github.com/UTokyo-FieldPhenomics-Lab/corepp",
+      "head": "0d6bae40b9215332efd566e6bca83bea171b99e9",
+      "license": "MIT",
+      "local_role": "shape-completion metrics and implementation reference",
+      "decision": "exclude_v1_domain_mismatch"
+    },
+    {
+      "name": "FoundationPose",
+      "paper": "https://arxiv.org/abs/2312.08344",
+      "repository": "https://github.com/NVlabs/FoundationPose",
+      "head": "a1b694b83e633c2cb6115b9063d940a687759392",
+      "license": "NVIDIA source-code license",
+      "local_role": "rigid 6D pose negative control",
+      "decision": "exclude_soft_bag_no_stable_cad"
+    },
+    {
+      "name": "GPD",
+      "paper": "https://arxiv.org/abs/1706.09911",
+      "repository": "https://github.com/atenpas/gpd",
+      "head": "6327f20eabfcba41a05fdd2e2ba408153dc2e958",
+      "license": "BSD-2-Clause",
+      "local_role": "parallel-jaw grasp negative control",
+      "decision": "exclude_tool_mismatch"
+    }
+  ],
+  "axis_entry_research_2026-07-29": {
+    "scope": "cutting-grasp axis direction, entry_start reference point, robust fitting",
+    "notes": [
+      "references/notes_fitting_algorithms.md",
+      "references/notes_pose_papers.md"
+    ],
+    "cloned_repositories": [
+      {
+        "name": "pyRANSAC-3D",
+        "repository": "https://github.com/leomariga/pyRANSAC-3D",
+        "version": "v0.6.1 (depth-1 clone 2026-07-29)",
+        "license": "Apache-2.0",
+        "local_path": "references/github/pyRANSAC-3D",
+        "decision": "vendor_rewrite_sphere_ransac_with_normal_sampling",
+        "local_result": "45deg cap: radius err 1.75mm vs Kasa 4.86mm; 35ms/1000iter"
+      },
+      {
+        "name": "circle-fit",
+        "repository": "https://github.com/AlliedToasters/circle-fit",
+        "version": "v0.2.1 (depth-1 clone 2026-07-29)",
+        "license": "MIT",
+        "local_path": "references/github/circle-fit",
+        "decision": "reference_lm_polish_structure_and_2d_circle",
+        "local_result": "taubinSVD 2D circle err 0.54mm @ sigma=1.5mm"
+      },
+      {
+        "name": "cylinder_fitting",
+        "repository": "https://github.com/xingjiepan/cylinder_fitting",
+        "version": "v1.1.4 (depth-1 clone 2026-07-29)",
+        "license": "BSD-3-Clause",
+        "local_path": "references/github/cylinder_fitting",
+        "decision": "vendor_fitting_py_for_axis_polish",
+        "local_result": "axis err 0.24deg @ 120deg arc sigma=1.5mm; radius bias ~1.9mm needs geometric re-estimate"
+      },
+      {
+        "name": "cylinder-ransac",
+        "repository": "https://github.com/EnricoBarbieri1997/cylinder-ransac",
+        "version": "2024-06-21 (depth-1 clone 2026-07-29)",
+        "license": "NO LICENSE - all rights reserved, do not copy",
+        "local_path": "references/github/cylinder-ransac",
+        "decision": "method_reference_only_clean_room_rewrite",
+        "local_result": "cross product not normalized (math bug); threshold hardcoded"
+      }
+    ],
+    "downloaded_papers": [
+      {"id": "01", "name": "ROG-Grasp", "url": "https://arxiv.org/abs/2606.00449", "local_path": "references/papers/01_ROGGrasp2026_root_guided_grasp.pdf", "role": "local plane SVD axis + p=c+dn reference"},
+      {"id": "02", "name": "Magistri 2024", "url": "https://www.ipb.uni-bonn.de/wp-content/papercite-data/pdf/magistri2024ral.pdf", "local_path": "references/papers/02_Magistri2024_shape_completion.pdf", "role": "shape completion axis, 15deg candidates + free space, cutting point = axial extreme"},
+      {"id": "03", "name": "Pan 2023 hortimapping", "url": "https://www.ipb.uni-bonn.de/wp-content/papercite-data/pdf/pan2023iros.pdf", "local_path": "references/papers/03_Pan2023_hortimapping.pdf", "role": "multi-frame fusion gain 25.9deg->11.5deg"},
+      {"id": "04", "name": "Kok 2024", "url": "https://researchmgt.monash.edu/ws/portalfiles/portal/575769184/575768982_oa.pdf", "local_path": "references/papers/04_Kok2024_occluded_apple_orientation.pdf", "role": "occlusion-robust circle, 2D keypoint -> 3D direction, 180deg tail risk"},
+      {"id": "05", "name": "Yao 2025", "url": "https://arxiv.org/pdf/2409.17389", "local_path": "references/papers/05_Yao2025_leaf_pushing.pdf", "role": "pre-grasp 5cm backoff, leaf-push re-observe template"},
+      {"id": "06", "name": "Kang 2021", "url": "https://arxiv.org/pdf/2112.04363", "local_path": "references/papers/06_Kang2021_geometry_aware_grasp.pdf", "role": "global->0.4m local re-perception 13.7deg->6.5deg, safety cone"},
+      {"id": "07", "name": "Lehnert 2018 Harvey", "url": "https://arxiv.org/pdf/1810.11920", "local_path": "references/papers/07_Lehnert2018_harvey_sweet_pepper.pdf", "role": "candidate utility scoring + retry, failure mode statistics"},
+      {"id": "08", "name": "Li 2018 symmetry axis", "url": "https://res.mdpi.com/d_attachment/sensors/sensors-18-03083/article_deploy/sensors-18-03083.pdf", "local_path": "references/papers/08_Li2018_symmetry_axis_pose.pdf", "role": "candidate symmetry planes + visibility-aware scoring ~7deg"},
+      {"id": "09", "name": "Sapkota 2025", "url": "https://arxiv.org/pdf/2410.19846", "local_path": "references/papers/09_Sapkota2025_yolo11_pose_line.pdf", "role": "YOLO dual-keypoint pose line 2D axis"}
+    ]
+  }
+}

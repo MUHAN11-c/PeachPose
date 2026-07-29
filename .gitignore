@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 运行环境（不入库）
+venv/
+
+# 编辑器/工具本地配置
+.vscode/
+.claude/
+
+# 临时输出
+/tmp/
+diagnostic_*.json

@@ -1,0 +1,1 @@
+{"frame_id":"1052","target_id":"example-bag-1","group_id":"example-bag-1","split":"development","class_id":0,"bbox":[100,120,220,380],"segmentation":[[100,120,220,120,220,380,100,380]],"bottom_px":[160.0,370.0],"neck_px":[160.0,130.0],"expected_status":"REOBSERVE","occlusion":"partial","depth_quality":"weak","notes":"示例，不属于正式真值"}
